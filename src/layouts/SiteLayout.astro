@@ -1,0 +1,149 @@
+---
+import '../styles/site.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { publicAsset } from '../utils/publicAsset';
+
+interface Props {
+  title: string;
+  description: string;
+  page?: string;
+}
+
+const { title, description, page = 'home' } = Astro.props;
+const pageMeta: Record<string, { label: string; theme: string }> = {
+  home: { label: 'Life OS', theme: '#f3efe5' },
+  about: { label: 'About', theme: '#f5e9e2' },
+  career: { label: 'Career', theme: '#e8eef2' },
+  life: { label: 'Life', theme: '#edf0e2' },
+  journal: { label: 'Journal', theme: '#f2e9dc' },
+  timeline: { label: 'Timeline', theme: '#e8ecec' },
+};
+const currentPageMeta = pageMeta[page] ?? pageMeta.home;
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
+const ogImageUrl = new URL(publicAsset('og.png'), Astro.site ?? Astro.url.origin);
+---
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={currentPageMeta.theme} />
+    <title>{title}</title>
+    <link rel="canonical" href={canonicalUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;600;700&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet" />
+    <link rel="icon" href={publicAsset('favicon.svg')} type="image/svg+xml" />
+  </head>
+  <body data-page={page}>
+    <a class="skip-link" href="#main">本文へ移動</a>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="reading-line" aria-hidden="true"><span data-reading-line></span></div>
+    <div class="pointer-orb" aria-hidden="true" data-pointer-orb></div>
+    <div class="life-shell">
+      <SiteHeader />
+      <main id="main">
+        <slot />
+      </main>
+      <SiteFooter />
+    </div>
+
+    <script>
+      const header = document.querySelector('[data-life-header]');
+      const toggle = document.querySelector('[data-menu-toggle]');
+      const nav = document.querySelector('[data-life-nav]');
+      const body = document.body;
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const transition = document.querySelector('[data-page-transition]');
+
+      toggle?.addEventListener('click', () => {
+        const open = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!open));
+        toggle.setAttribute('aria-label', open ? 'メニューを開く' : 'メニューを閉じる');
+        nav?.classList.toggle('open', !open);
+      });
+
+      let scrollFrame = 0;
+      const updateScroll = () => {
+        header?.classList.toggle('scrolled', window.scrollY > 24);
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = max > 0 ? (window.scrollY / max) * 100 : 0;
+        const line = document.querySelector('[data-reading-line]');
+        if (line instanceof HTMLElement) line.style.width = `${Math.min(progress, 100)}%`;
+        if (!reduceMotion) {
+          cancelAnimationFrame(scrollFrame);
+          scrollFrame = requestAnimationFrame(() => {
+            const title = document.querySelector('.display-title, .hero-copy h1');
+            if (title instanceof HTMLElement) title.style.setProperty('--title-shift', `${Math.min(window.scrollY * 0.055, 22)}px`);
+          });
+        }
+      };
+      window.addEventListener('scroll', updateScroll, { passive: true });
+      updateScroll();
+
+      const revealItems = document.querySelectorAll('[data-reveal]');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealItems.forEach((item, index) => {
+          if (item instanceof HTMLElement) item.style.setProperty('--reveal-delay', `${(index % 4) * 65}ms`);
+          observer.observe(item);
+        });
+      } else {
+        revealItems.forEach((item) => item.classList.add('visible'));
+      }
+
+      if (!reduceMotion && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        const orb = document.querySelector('[data-pointer-orb]');
+        let pointerFrame = 0;
+        window.addEventListener('pointermove', (event) => {
+          cancelAnimationFrame(pointerFrame);
+          pointerFrame = requestAnimationFrame(() => {
+            if (orb instanceof HTMLElement) {
+              orb.style.setProperty('--pointer-x', `${event.clientX}px`);
+              orb.style.setProperty('--pointer-y', `${event.clientY}px`);
+              orb.classList.add('visible');
+            }
+          });
+        }, { passive: true });
+        document.addEventListener('pointerdown', () => orb?.classList.add('pressed'));
+        document.addEventListener('pointerup', () => orb?.classList.remove('pressed'));
+
+        const surfaces = document.querySelectorAll('.portal-card, .journal-card, .value-card, .skill-card, .life-card, .feature-panel, .journal-list-card, .timeline-content, .decision-principles article, .ed-note');
+        surfaces.forEach((surface) => {
+          const light = document.createElement('span');
+          light.className = 'interaction-light';
+          light.setAttribute('aria-hidden', 'true');
+          surface.append(light);
+          surface.addEventListener('pointermove', (event) => {
+            if (!(surface instanceof HTMLElement) || !(event instanceof PointerEvent)) return;
+            const rect = surface.getBoundingClientRect();
+            surface.style.setProperty('--surface-x', `${event.clientX - rect.left}px`);
+            surface.style.setProperty('--surface-y', `${event.clientY - rect.top}px`);
+            surface.classList.add('surface-active');
+          });
+          surface.addEventListener('pointerleave', () => surface.classList.remove('surface-active'));
+        });
+      }
+    </script>
+  </body>
+</html>

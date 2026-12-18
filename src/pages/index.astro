@@ -1,61 +1,120 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Cover from '../components/Cover.astro';
-import Navigation from '../components/Navigation.astro';
-import Hero from '../components/Hero.astro';
-import Decision from '../components/Decision.astro';
-import AboutAccenture from '../components/AboutAccenture.astro';
-import Journey from '../components/Journey.astro';
-import Strengths from '../components/Strengths.astro';
-import Roadmap from '../components/Roadmap.astro';
-import LifePlan from '../components/LifePlan.astro';
-import Footer from '../components/Footer.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { sitePath } from '../utils/sitePath';
 ---
 
-<Layout title="Career Letter | 吉川泰生の進路とこれから" description="吉川泰生の就職活動の経緯、アクセンチュアを選んだ理由、今後のキャリアプランとライフプランをまとめたページ">
-  <Cover />
+<SiteLayout title="吉川泰生 Life OS | 現在を、未来の記憶にする。" description="吉川泰生の現在地、仕事、暮らし、考えていることを編み続ける人生誌。" page="home">
+  <article class="ed-home">
+    <header class="ed-cover">
+      <div class="ed-cover-meta" data-reveal>
+        <span>Taisei Kikkawa</span>
+        <span>Life Notes / Issue 001</span>
+        <time datetime="2026-08">August 2026, Tokyo</time>
+      </div>
 
-  <div class="page-shell main-content-hidden" id="main-content">
-    <div class="ambient ambient-a"></div>
-    <div class="ambient ambient-b"></div>
-    <div class="ambient ambient-c"></div>
-
-    <Navigation />
-
-    <main id="top">
-      <Hero />
-      
-      <section class="section" id="overview">
-        <div class="overview-panel reveal">
-          <div class="overview-heading">
-            <p class="eyebrow">At A Glance</p>
-            <h2>伝えたいこと</h2>
-          </div>
-
-          <div class="overview-grid">
-            <article>
-              <h3>結論</h3>
-              <p>アクセンチュアへの入社は、自分の強みと将来像を踏まえた納得ある意思決定である。</p>
-            </article>
-            <article>
-              <h3>判断軸</h3>
-              <p>技術理解、仕組み化、人を巻き込む力の3つをもっとも大きく価値へ変えられる環境を選択。</p>
-            </article>
-            <article>
-              <h3>その先</h3>
-              <p>就職がゴールではなく、将来はPMとして案件を動かし、家族を大切にできる土台を築く。</p>
-            </article>
+      <div class="ed-cover-layout">
+        <div class="ed-cover-copy" data-reveal>
+          <p class="ed-overline">A living archive of work, life and everything between.</p>
+          <h1 class="display-title">現在を、<br /><em>未来の記憶</em>にする。</h1>
+          <div class="ed-cover-lead">
+            <span class="ed-rule-no">001</span>
+            <p>肩書きや成果だけではなく、そのとき何を考え、誰と笑い、どちらへ進もうとしていたのか。変わり続ける人生を、途中のまま記録します。</p>
           </div>
         </div>
-      </section>
 
-      <Decision />
-      <AboutAccenture />
-      <Journey />
-      <Strengths />
-      <Roadmap />
-      <LifePlan />
-      <Footer />
-    </main>
-  </div>
-</Layout>
+        <div class="ed-cover-visual" aria-label="Taisei Kikkawa monogram" data-reveal>
+          <div class="ed-portrait-frame">
+            <span class="ed-monogram">TK</span>
+            <span class="ed-portrait-caption">Portrait of a life<br />still in progress.</span>
+            <i class="ed-orbit ed-orbit-a"></i>
+            <i class="ed-orbit ed-orbit-b"></i>
+          </div>
+          <p class="ed-vertical">EDITORIAL DOCUMENTARY · VOLUME ONE</p>
+        </div>
+      </div>
+
+      <a class="ed-scroll-cue" href="#now"><span>Read the current issue</span><i>↓</i></a>
+    </header>
+
+    <section class="ed-section ed-now" id="now">
+      <div class="ed-section-label" data-reveal><span>01</span><p>Current edition</p></div>
+      <div class="ed-now-main" data-reveal>
+        <p class="ed-overline"><i class="live-dot"></i>Now — December 2026</p>
+        <h2>学生でいられる最後の時間と、<br />社会人になる準備のあいだにいる。</h2>
+        <p class="ed-body-copy">今いちばん時間を使っているのは研究です。修士論文に向けて、研究に使うアプリを作っています。</p>
+      </div>
+      <dl class="ed-now-index" data-reveal>
+        <div><dt>Studying</dt><dd>将棋AIと、人の意思決定</dd></div>
+        <div><dt>Preparing</dt><dd>Solution Engineerとしての第一歩</dd></div>
+        <div><dt>Thinking</dt><dd>良いキャリアと、良い人生の関係</dd></div>
+        <div><dt>Enjoying</dt><dd>友人と会うこと、旅行、ライブ。最近はTOMOOさんにハマっています。</dd></div>
+      </dl>
+    </section>
+
+    <section class="ed-section ed-feature-wrap">
+      <div class="ed-section-label light" data-reveal><span>02</span><p>Cover story</p></div>
+      <a class="ed-feature" href={sitePath('career/decision-2026/')} data-reveal>
+        <div class="ed-feature-number" aria-hidden="true">01</div>
+        <div class="ed-feature-head">
+          <p>Career / Decision Making</p>
+          <time datetime="2026">2026</time>
+        </div>
+        <div class="ed-feature-copy">
+          <p class="ed-feature-kicker">The first major decision documented in this archive.</p>
+          <h2>なぜ、この場所から<br />キャリアを始めるのか。</h2>
+          <p>選んだ会社よりも、選ぶまでの思考を残す。技術、人、人生という三つの視点から、2026年の意思決定を読み直しました。</p>
+        </div>
+        <span class="ed-feature-open">Read the story <b>↗</b></span>
+      </a>
+    </section>
+
+    <section class="ed-section ed-index">
+      <div class="ed-section-label" data-reveal><span>03</span><p>Contents</p></div>
+      <div class="ed-index-head" data-reveal>
+        <p class="ed-overline">Six ways into one life</p>
+        <h2>どこから読んでも、<br />同じ人生につながっている。</h2>
+      </div>
+      <nav class="ed-index-list" aria-label="Life OSの目次">
+        <a class="ed-index-link" href={sitePath('about/')} data-reveal><span class="ed-index-no">01</span><strong>About</strong><p>価値観、性格、好きなもの</p><i>↗</i></a>
+        <a class="ed-index-link" href={sitePath('career/')} data-reveal><span class="ed-index-no">02</span><strong>Career</strong><p>研究、仕事、これからの計画</p><i>↗</i></a>
+        <a class="ed-index-link" href={sitePath('life/')} data-reveal><span class="ed-index-no">03</span><strong>Life</strong><p>暮らし、家族、人生設計</p><i>↗</i></a>
+        <a class="ed-index-link" href={sitePath('journal/')} data-reveal><span class="ed-index-no">04</span><strong>Journal</strong><p>日々の気づきと振り返り</p><i>↗</i></a>
+        <a class="ed-index-link" href={sitePath('timeline/')} data-reveal><span class="ed-index-no">05</span><strong>Timeline</strong><p>過去の選択と、未来の余白</p><i>↗</i></a>
+      </nav>
+    </section>
+
+    <section class="ed-section ed-journal-section">
+      <div class="ed-section-label" data-reveal><span>04</span><p>Field notes</p></div>
+      <div class="ed-journal-head" data-reveal>
+        <div><p class="ed-overline">Recently documented</p><h2>最近の記録。</h2></div>
+        <a href={sitePath('journal/')}>View all notes ↗</a>
+      </div>
+      <div class="ed-notes">
+        <a class="ed-note" href={sitePath('journal/moneyplan/')} data-reveal><span>Life Notes</span><h3>社会人になる前に、MoneyPlanを作った理由</h3><i>01</i></a>
+        <a class="ed-note" href={sitePath('journal/#research')} data-reveal><time>2026.07.18</time><span>Career Notes</span><h3>将棋AIの研究から学んだ、問いを立てる力</h3><i>02</i></a>
+        <a class="ed-note" href={sitePath('journal/#ordinary-day')} data-reveal><time>2026.07.03</time><span>Life Notes</span><h3>何でもない一日を、大切にできる人でいたい</h3><i>03</i></a>
+      </div>
+    </section>
+
+    <section class="ed-section ed-chronicle">
+      <div class="ed-section-label" data-reveal><span>05</span><p>Brief chronology</p></div>
+      <div class="ed-chronicle-copy" data-reveal>
+        <p class="ed-overline">A line still being drawn</p>
+        <h2>点だった経験が、<br />少しずつ線になる。</h2>
+      </div>
+      <div class="ed-years" data-reveal>
+        <div><time>2021</time><span>電気通信大学へ</span></div>
+        <div><time>2024</time><span>研究と実践</span></div>
+        <div><time>2026</time><span>進路を決める</span></div>
+        <div class="future"><time>2027—</time><span>まだ書かれていない章</span></div>
+      </div>
+      <a class="ed-chronicle-link" href={sitePath('timeline/')}>Full timeline <span>↗</span></a>
+    </section>
+
+    <section class="ed-ending" data-reveal>
+      <p class="ed-overline">To be continued</p>
+      <blockquote>完成した自分を見せるのではなく、<br />変わっていく自分を残していく。</blockquote>
+      <div><span>Taisei Kikkawa</span><time datetime="2026-08">Issue 001 / 2026</time></div>
+    </section>
+  </article>
+</SiteLayout>

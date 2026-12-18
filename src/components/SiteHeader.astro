@@ -1,0 +1,40 @@
+---
+import { sitePath } from '../utils/sitePath';
+
+const currentPath = Astro.url.pathname;
+const navItems = [
+  { label: 'Home', href: sitePath() },
+  { label: 'About', href: sitePath('about/') },
+  { label: 'Career', href: sitePath('career/') },
+  { label: 'Life', href: sitePath('life/') },
+  { label: 'Journal', href: sitePath('journal/') },
+  { label: 'Timeline', href: sitePath('timeline/') },
+];
+
+const isActive = (href: string) => {
+  if (href === sitePath()) return currentPath === href || currentPath === href.slice(0, -1);
+  return currentPath.startsWith(href);
+};
+---
+
+<header class="life-header" data-life-header>
+  <a class="life-brand" href={sitePath()} aria-label="吉川泰生 Life OS ホーム">
+    <span class="life-brand-mark">TK</span>
+    <span class="life-brand-copy">
+      <strong>Taisei Kikkawa</strong>
+      <small>Life OS</small>
+    </span>
+  </a>
+
+  <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" data-menu-toggle>
+    <span></span><span></span>
+  </button>
+
+  <nav class="life-nav" aria-label="メインナビゲーション" data-life-nav>
+    {navItems.map((item) => (
+      <a href={item.href} class:list={{ active: isActive(item.href) }} aria-current={isActive(item.href) ? 'page' : undefined}>
+        {item.label}
+      </a>
+    ))}
+  </nav>
+</header>

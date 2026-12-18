@@ -1,0 +1,56 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { sitePath } from '../../utils/sitePath';
+
+const entries = [
+  { id: 'new-chapter', date: '2026.08.01', category: 'turning', label: 'Turning Points', title: '学生から社会人へ。次の章を迎える前に', excerpt: '期待と不安が混ざる今、変えたくないものと、変えていきたいものを整理しました。' },
+  { id: 'research', date: '2026.07.18', category: 'career', label: 'Career Notes', title: '将棋AIの研究から学んだ、問いを立てる力', excerpt: '正解を探す前に、何を解くべきかを決めることについて。' },
+  { id: 'ordinary-day', date: '2026.07.03', category: 'life', label: 'Life Notes', title: '何でもない一日を、大切にできる人でいたい', excerpt: '忙しさのなかで忘れたくない、小さな幸福の話。' },
+  { id: 'first-half', date: '2026.06.30', category: 'review', label: 'Half-year Review', title: '2026年前半を振り返って', excerpt: '就職活動を終え、研究と自分の生活にもう一度向き合った半年間。' },
+  { id: 'team', date: '2026.05.22', category: 'career', label: 'Career Notes', title: '良いチームは、情報が流れている', excerpt: 'イベント運営とインターンで気づいた、チームを止めないコミュニケーション。' },
+  { id: 'travel', date: '2026.04.14', category: 'life', label: 'Life Notes', title: '知らない街を歩く理由', excerpt: '予定通りに進まない時間が、考え方の癖を少しだけほぐしてくれる。' },
+];
+---
+
+<SiteLayout title="Journal | 吉川泰生 Life OS" description="日々の気づき、人生の節目、仕事と暮らしの振り返り。" page="journal">
+  <header class="page-hero"><div class="page-hero-grid" data-reveal><div><p class="kicker">04 — Journal</p><h1 class="display-title">Notes from<br />a life <span class="italic">in motion.</span></h1></div><div><span class="page-number">日々の記録</span><p class="page-intro">大きな決断から、何でもない日の小さな発見まで。未来の自分へ宛てた、まだ書きかけの記録です。</p></div></div></header>
+
+  <section class="section">
+    <div class="section-heading" data-reveal><div><p class="kicker">Featured story</p><span class="section-index">01</span></div><div><h2>今月の記録。</h2></div></div>
+    <a class="editorial-feature-card compact" href={sitePath('journal/moneyplan/')} data-reveal>
+      <div><p class="kicker">Life Notes</p><h2>社会人になる前に、<br />MoneyPlanを作った理由</h2><p>自分で働いたお金だけで生活する。そのイメージが持てるようになるまで。</p></div>
+      <span class="feature-card-action">記事を読む <b aria-hidden="true">↗</b></span>
+    </a>
+  </section>
+
+  <section class="section">
+    <div class="section-heading" data-reveal><div><p class="kicker">All notes</p><span class="section-index">02</span></div><div><h2>記録を読む。</h2><p>仮の記事一覧です。今後、Markdown形式の記事を追加できる構成へ発展させます。</p></div></div>
+    <div class="journal-toolbar" aria-label="記事カテゴリー" data-reveal>
+      <button class="filter-button active" type="button" data-filter="all">すべて</button>
+      <button class="filter-button" type="button" data-filter="turning">人生の節目</button>
+      <button class="filter-button" type="button" data-filter="career">仕事・研究</button>
+      <button class="filter-button" type="button" data-filter="life">暮らし</button>
+      <button class="filter-button" type="button" data-filter="review">振り返り</button>
+    </div>
+    <div class="journal-list">
+      {entries.map((entry) => (
+        <article class="journal-list-card" id={entry.id} data-category={entry.category} data-reveal>
+          <time datetime={entry.date.replaceAll('.', '-')}>{entry.date}</time>
+          <div><span class="category">{entry.label}</span><h2>{entry.title}</h2><p>{entry.excerpt}</p></div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <script>
+    const buttons = document.querySelectorAll('[data-filter]');
+    const cards = document.querySelectorAll('[data-category]');
+    buttons.forEach((button) => button.addEventListener('click', () => {
+      const filter = button.getAttribute('data-filter');
+      buttons.forEach((item) => item.classList.toggle('active', item === button));
+      cards.forEach((card) => {
+        if (card instanceof HTMLElement) card.hidden = filter !== 'all' && card.dataset.category !== filter;
+      });
+    }));
+  </script>
+</SiteLayout>

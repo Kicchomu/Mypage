@@ -1,0 +1,17 @@
+---
+import { sitePath } from '../utils/sitePath';
+const year = new Date().getFullYear();
+---
+
+<footer class="life-footer">
+  <div class="footer-statement">
+    <p class="kicker">A living archive</p>
+    <h2>変わり続ける自分を、<br />言葉にして残していく。</h2>
+  </div>
+  <div class="footer-meta">
+    <a href={sitePath('about/')}>このサイトについて</a>
+    <a href={sitePath('journal/')}>最近の記録</a>
+    <a href="https://kicchomu.github.io/Mypage/">Mypage 公開版 ↗</a>
+    <p>© {year} Taisei Kikkawa</p>
+  </div>
+</footer>

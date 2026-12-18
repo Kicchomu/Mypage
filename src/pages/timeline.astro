@@ -1,0 +1,81 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+const earlyChapters = [
+  { stage: '幼少期', title: 'レゴと外遊び', paragraphs: ['姉にかわいがってもらいながら、レゴで一人で遊ぶ時間も楽しんでいました。外に出て遊ぶのも好きでした。'] },
+  { stage: '小学校', title: '一学年一クラスと、中学受験', paragraphs: [
+    '世田谷区立九品仏小学校は一学年に一クラス。みんなのことをよく知ることができました。勉強は得意で、成長期が早かったこともあり、運動もよくできました。',
+    '小３の冬から塾へ。気づけば中学受験をする気になっていて、小６に上がるタイミングで塾を変えると成績が伸びました。人生でいちばん勉強した時期かもしれません。第一志望には届きませんでしたが、進学した渋谷教育学園渋谷中学高等学校は、自分にとってとても良い出会いでした。',
+  ] },
+  { stage: '中学校', title: '興味のある活動に飛び込む', paragraphs: ['中１では卓球部、中２・中３では陸上部。中高を通じて将棋部や社会科研究会にも参加し、数学研究会を立ち上げたり、水泳部の復活に向けて活動したりしました。毎年の宿泊研修も楽しみの一つでした。'] },
+  { stage: '高校', title: '部活と委員会、海外との交流', paragraphs: [
+    '高校では剣道部に入り、剣道部と将棋部で副部長を務めました。保健委員は中高を通じて続け、高２で委員長になりました。',
+    '高校生水会議「Water is Life」では、社会科研究会としてフィールドワークを担当し、各国の高校生を迎えました。広島ブローシュアープロジェクトでは、校内で選ばれた２チームのうちの一つとしてフロリダ研修に参加しました。',
+  ] },
+];
+
+const events = [
+  { year: '2021–22', type: 'learning', label: 'Learning', title: '大学１・２年', text: '電気通信大学へ。授業と教職課程に加え、大学受験でお世話になった東進で担任助手をしました。勉強、課題、テスト、バイトで、人生でいちばん忙しかったかもしれません。' },
+  { year: '2023', type: 'life', label: 'Life', title: '早稲田大学広告研究会へ', text: '中高の親友と同じサークルに入ろうと、インカレの早稲田大学広告研究会へ。活動のなかでイベントを主催しました。' },
+  { year: '2024', type: 'learning', label: 'Learning', title: '伊藤毅志研究室で将棋AIの研究を始める', text: '大学４年で希望していた研究室に配属され、将棋AIの研究を始めました。同じ学年にAnyMindでインターンも経験しました。' },
+  { year: '2025', type: 'career', label: 'Career', title: '大学院進学と就職活動', text: '電気通信大学大学院へ進学。就活では幅広く企業を見て、夏には大塚商会、トヨタ、マネーフォワードでインターンを経験しました。コンピュータサイエンスの背景と好奇心を活かせるITコンサルに惹かれました。' },
+  { year: '2026', type: 'learning', label: 'Learning', title: 'TAAIで発表し、修論に向けてアプリを開発', text: '大学院２年ではTAAIで学会発表をしました。将棋AIを使ったアプリを開発し、実際に使ってもらった評価を修士論文にまとめる予定です。' },
+  { year: '2026', type: 'career', label: 'Turning Point', title: 'アクセンチュアへの入社を決断', text: '技術、ビジネス、人を動かす力。その三つを伸ばせる環境として、自分なりに納得できる進路を選びました。' },
+  { year: '2027', type: 'career', label: 'Next Chapter', title: '大学院修了・入社予定', text: '電気通信大学大学院を修了し、アクセンチュアでソリューション・エンジニアとして働き始める予定です。' },
+];
+---
+
+<SiteLayout title="Timeline | 吉川泰生 Life OS" description="吉川泰生の学生時代から現在までの年表。" page="timeline">
+  <header class="page-hero"><div class="page-hero-grid" data-reveal><div><p class="kicker">05 — Timeline</p><h1 class="display-title">Past choices,<br /><span class="italic">future</span> chapters.</h1></div><div><span class="page-number">これまでの歩み</span><p class="page-intro">当時は点に見えた経験も、振り返ると次の選択につながっている。仕事と暮らしを分けず、一つの時間軸で残します。</p></div></div></header>
+
+  <section class="section" aria-labelledby="early-years" data-reveal>
+    <h2 id="early-years">生まれてから、高校まで</h2>
+    <div class="timeline">
+      {earlyChapters.map((chapter) => (
+        <article class="timeline-item">
+          <span class="timeline-year">{chapter.stage}</span>
+          <div class="timeline-content">
+            <h3>{chapter.title}</h3>
+            {chapter.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="university-years">
+    <h2 id="university-years">大学・大学院、その先へ</h2>
+    <div class="journal-toolbar" aria-label="年表カテゴリー" data-reveal>
+      <button class="filter-button active" type="button" data-timeline-filter="all">すべて</button>
+      <button class="filter-button" type="button" data-timeline-filter="career">Career</button>
+      <button class="filter-button" type="button" data-timeline-filter="learning">Learning</button>
+      <button class="filter-button" type="button" data-timeline-filter="life">Life</button>
+    </div>
+    <div class="timeline">
+      {events.map((event) => (
+        <article class="timeline-item" data-timeline-type={event.type} data-reveal>
+          <time class="timeline-year">{event.year}</time>
+          <div class="timeline-content">
+            <div class="timeline-tags"><span>{event.label}</span></div>
+            <h2>{event.title.startsWith('アクセンチュア') ? <><span class="accenture-name">アクセンチュア</span>{event.title.slice('アクセンチュア'.length)}</> : event.title}</h2>
+            <p>{event.text}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section"><div class="quote-panel" data-reveal><p class="kicker">To be continued</p><blockquote>この年表の余白を、<br />これからの人生で埋めていく。</blockquote></div></section>
+
+  <script>
+    const buttons = document.querySelectorAll('[data-timeline-filter]');
+    const items = document.querySelectorAll('[data-timeline-type]');
+    buttons.forEach((button) => button.addEventListener('click', () => {
+      const filter = button.getAttribute('data-timeline-filter');
+      buttons.forEach((item) => item.classList.toggle('active', item === button));
+      items.forEach((item) => {
+        if (item instanceof HTMLElement) item.hidden = filter !== 'all' && item.dataset.timelineType !== filter;
+      });
+    }));
+  </script>
+</SiteLayout>

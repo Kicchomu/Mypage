@@ -1,0 +1,42 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { sitePath } from '../../utils/sitePath';
+---
+
+<SiteLayout title="Career | 吉川泰生 Life OS" description="吉川泰生の研究、就職活動、スキル、キャリア計画。" page="career">
+  <header class="page-hero"><div class="page-hero-grid" data-reveal><div><p class="kicker">02 — Career</p><h1 class="display-title">Building with<br /><span class="italic">technology</span><br />and people.</h1></div><div><span class="page-number">仕事について</span><p class="page-intro">技術を理解し、人と協働し、仕組みとして価値に変える。研究から就職、そしてこれからのキャリアをまとめます。</p></div></div></header>
+
+  <section class="section">
+    <div class="feature-layout">
+      <article class="feature-panel dark" data-reveal><p class="kicker">Current focus</p><h2>将棋AIの研究から、企業変革の現場へ。</h2><p>大学院ではAIとデータを使った研究に取り組んでいます。2027年からはSolution Engineerとして、技術とビジネスの両面から課題解決に向き合います。</p></article>
+      <article class="feature-panel light" data-reveal><p class="kicker">Next chapter</p><h3><span class="accenture-name">Accenture</span><br />Solution Engineer</h3><p>2027年4月入社予定。実装力を土台に、将来は人とプロジェクトを動かせるPMを目指します。</p><span class="pill" style="margin-top:2rem">Technology × Business × People</span></article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading" data-reveal><div><p class="kicker">Strengths</p><span class="section-index">01</span></div><div><h2>価値につなげる、<br />三つの力。</h2></div></div>
+    <div class="skill-grid">
+      <article class="skill-card" data-reveal><span class="num">01</span><h3>技術の土台</h3><p>AI、データサイエンス、Web開発。仕組みを理解し、自分の手で試せること。</p></article>
+      <article class="skill-card" data-reveal><span class="num">02</span><h3>構造化する力</h3><p>複雑な課題を整理し、チームが動ける言葉と手順に変換すること。</p></article>
+      <article class="skill-card" data-reveal><span class="num">03</span><h3>巻き込む力</h3><p>異なる立場の人をつなぎ、合意をつくり、最後まで前進させること。</p></article>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading" data-reveal><div><p class="kicker">Career horizon</p><span class="section-index">02</span></div><div><h2>肩書きよりも、<br />担える責任を増やす。</h2></div></div>
+    <div class="road-list" data-reveal>
+      <div class="road-row"><time>1—3年</time><h3>技術的な信頼を得る</h3><p>設計・開発・運用の現場で、任せてもらえる基礎体力を身につけます。</p></div>
+      <div class="road-row"><time>3—5年</time><h3>小さなチームを率いる</h3><p>成果だけでなく、メンバーが力を発揮できる環境にも責任を持ちます。</p></div>
+      <div class="road-row"><time>5年—</time><h3>事業を動かすPMへ</h3><p>技術と経営をつなぎ、社会に残る変化をプロジェクトとして実現します。</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-heading" data-reveal><div><p class="kicker">Career story</p><span class="section-index">03</span></div><div><h2>選んだ会社よりも、<br />選ぶまでの思考を残す。</h2><p>2026年の意思決定を、Life OSの視点から読み直したロングストーリーです。</p></div></div>
+    <a class="editorial-feature-card" href={sitePath('career/decision-2026/')} data-reveal>
+      <div class="feature-card-meta"><span>Career Story — 01</span><time datetime="2026">2026</time></div>
+      <div><p class="kicker">Decision making</p><h2>なぜ、この場所から<br />キャリアを始めるのか。</h2><p>就職活動を通して見つけた自分の判断軸と、<span class="accenture-name">アクセンチュア</span>を最初の場所に選んだ理由。その先に描いている人生について。</p></div>
+      <span class="feature-card-action">Read the story <b>↗</b></span>
+    </a>
+  </section>
+</SiteLayout>
