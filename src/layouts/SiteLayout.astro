@@ -8,9 +8,10 @@ interface Props {
   title: string;
   description: string;
   page?: string;
+  ogImage?: string;
 }
 
-const { title, description, page = 'home' } = Astro.props;
+const { title, description, page = 'home', ogImage = page === 'home' ? 'og-home.png' : 'og.png' } = Astro.props;
 const pageMeta: Record<string, { label: string; theme: string }> = {
   home: { label: 'Life OS', theme: '#f3efe5' },
   about: { label: 'About', theme: '#f5e9e2' },
@@ -21,7 +22,7 @@ const pageMeta: Record<string, { label: string; theme: string }> = {
 };
 const currentPageMeta = pageMeta[page] ?? pageMeta.home;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin);
-const ogImageUrl = new URL(publicAsset('og.png'), Astro.site ?? Astro.url.origin);
+const ogImageUrl = new URL(publicAsset(ogImage), Astro.site ?? Astro.url.origin);
 ---
 
 <!doctype html>

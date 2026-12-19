@@ -1,6 +1,9 @@
 ---
 layout: ../../layouts/JournalArticle.astro
 title: なぜMypageを作ったのか
+date: '2026-12-19'
+tags: [Life OS, 個人制作]
+ogImage: og-why-mypage.png
 description: 就職活動の記録から、吉川泰生の人生を残すサイトへ。
 ---
 

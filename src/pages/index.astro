@@ -3,7 +3,8 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import { Image } from 'astro:assets';
 import coverArt from '../assets/life-os-cover.png';
 import { sitePath } from '../utils/sitePath';
-import { journalEntries } from '../utils/journalEntries';
+import { getJournalEntries } from '../utils/journalEntries';
+const journalEntries = getJournalEntries();
 ---
 
 <SiteLayout title="吉川泰生 Life OS | 現在を、未来の記憶にする。" description="吉川泰生の現在地、仕事、暮らし、考えていることを編み続ける人生誌。" page="home">
@@ -90,11 +91,12 @@ import { journalEntries } from '../utils/journalEntries';
         <a href={sitePath('journal/')}>View all notes ↗</a>
       </div>
       <div class="ed-notes">
-        {[...journalEntries].sort((a, b) => b.date.localeCompare(a.date)).map((entry) => (
+        {journalEntries.slice(0, 3).map((entry) => (
           <a class="ed-note" href={sitePath(`journal/${entry.slug}/`)} data-reveal>
             <time datetime={entry.date}>{entry.date}</time>
             <span>{entry.tags.join(' / ')}</span>
             <h3>{entry.title}</h3>
+            <p>{entry.description}</p>
           </a>
         ))}
       </div>

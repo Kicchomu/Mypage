@@ -1,15 +1,38 @@
 ---
 import SiteLayout from './SiteLayout.astro';
 import { sitePath } from '../utils/sitePath';
+import { getJournalEntries } from '../utils/journalEntries';
+const journalEntries = getJournalEntries();
 const { frontmatter } = Astro.props;
+const slug = Astro.url.pathname.split('/').filter(Boolean).at(-1);
+const index = journalEntries.findIndex((entry) => entry.slug === slug);
+const older = index >= 0 ? journalEntries[index + 1] : undefined;
+const newer = index > 0 ? journalEntries[index - 1] : undefined;
 ---
 
-<SiteLayout title={frontmatter.title + ' | 吉川泰生 Life OS'} description={frontmatter.description} page="journal">
+<SiteLayout title={frontmatter.title + ' | 吉川泰生 Life OS'} description={frontmatter.description} ogImage={frontmatter.ogImage} page="journal">
   <article class="story-page">
     <header class="story-hero">
       <div class="story-breadcrumb"><a href={sitePath('journal/')}>Journal</a></div>
       <h1>{frontmatter.title}</h1>
+      <p><time datetime={frontmatter.date}>{frontmatter.date}</time> · {frontmatter.tags.join(' / ')}</p>
     </header>
     <div class="story-body"><div class="story-section"><slot /></div></div>
+    <nav class="journal-neighbors" aria-label="前後の記事">
+      {older && <a href={sitePath(`journal/${older.slug}/`)}>← 前の記事<strong>{older.title}</strong></a>}
+      {newer && <a class="newer" href={sitePath(`journal/${newer.slug}/`)}>次の記事 →<strong>{newer.title}</strong></a>}
+    </nav>
   </article>
 </SiteLayout>
+
+<style>
+  .journal-neighbors { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-block: 3rem; }
+  .journal-neighbors a { padding: 1rem; border: 1px solid var(--line); border-radius: .75rem; text-decoration: none; }
+  .journal-neighbors a:hover, .journal-neighbors a:focus-visible { border-color: var(--amber); }
+  .journal-neighbors .newer { grid-column: 2; text-align: right; }
+  .journal-neighbors strong { display: block; margin-top: .35rem; }
+  @media (max-width: 520px) {
+    .journal-neighbors { grid-template-columns: 1fr; }
+    .journal-neighbors .newer { grid-column: 1; }
+  }
+</style>

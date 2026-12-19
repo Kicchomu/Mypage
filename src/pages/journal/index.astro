@@ -1,9 +1,9 @@
 ---
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { sitePath } from '../../utils/sitePath';
-import { journalEntries } from '../../utils/journalEntries';
+import { getJournalEntries } from '../../utils/journalEntries';
 
-const entries = [...journalEntries].sort((a, b) => b.date.localeCompare(a.date));
+const entries = getJournalEntries();
 const tags = [...new Set(entries.flatMap((entry) => entry.tags))];
 ---
 
@@ -22,6 +22,7 @@ const tags = [...new Set(entries.flatMap((entry) => entry.tags))];
           <div>
             <h2><a href={sitePath(`journal/${entry.slug}/`)}>{entry.title}</a></h2>
             <p class="category">{entry.tags.join(' / ')}</p>
+            <p>{entry.description}</p>
           </div>
         </article>
       ))}
