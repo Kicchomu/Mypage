@@ -16,5 +16,5 @@ export function getJournalEntries() {
       slug: path.slice('../pages/journal/'.length, -'.md'.length),
       ...article.frontmatter,
     }))
-    .sort((a, b) => b.date.localeCompare(a.date) || b.slug.localeCompare(a.slug));
+    .sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug));
 }

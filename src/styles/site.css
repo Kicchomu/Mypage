@@ -434,6 +434,8 @@ body[data-page='life'] .life-card { border-radius: 44px 18px 44px 18px; }
 .road-row p { margin: 0; color: var(--ink-soft); }
 
 .journal-toolbar { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 2.2rem; }
+.journal-toolbar[data-journal-controls] { margin-bottom: .75rem; }
+.journal-results { color: var(--ink-soft); font-size: .85rem; }
 .filter-button { padding: .65rem 1rem; border: 1px solid var(--line); border-radius: 99px; color: var(--ink-soft); background: transparent; cursor: pointer; }
 .filter-button:hover, .filter-button.active { color: white; background: var(--ink); }
 .journal-list { display: grid; gap: 14px; }
@@ -528,7 +530,7 @@ body[data-page='life'] .life-card { border-radius: 44px 18px 44px 18px; }
   .menu-toggle { display: block; }
   .life-nav { position: absolute; top: calc(100% + 8px); left: 0; right: 0; padding: .8rem; display: none; flex-direction: column; align-items: stretch; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 15px 30px rgba(23,34,31,.1); }
   .life-nav.open { display: flex; }
-  .life-nav a { padding: .8rem 1rem; }
+  .life-nav a { padding: .8rem 1rem; min-height: 44px; }
   .home-hero, .page-hero-grid, .manifesto, .section-heading, .feature-layout { grid-template-columns: 1fr; }
   .story-hero-grid { grid-template-columns: 1fr; }
   .story-hero { min-height: 720px; }

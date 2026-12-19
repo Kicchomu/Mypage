@@ -26,11 +26,11 @@ const isActive = (href: string) => {
     </span>
   </a>
 
-  <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" data-menu-toggle>
+  <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="main-navigation" data-menu-toggle>
     <span></span><span></span>
   </button>
 
-  <nav class="life-nav" aria-label="メインナビゲーション" data-life-nav>
+  <nav id="main-navigation" class="life-nav" aria-label="メインナビゲーション" data-life-nav>
     {navItems.map((item) => (
       <a href={item.href} class:list={{ active: isActive(item.href) }} aria-current={isActive(item.href) ? 'page' : undefined}>
         {item.label}

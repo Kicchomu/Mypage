@@ -68,14 +68,32 @@ const ogImageUrl = new URL(publicAsset(ogImage), Astro.site ?? Astro.url.origin)
       const nav = document.querySelector('[data-life-nav]');
       const body = document.body;
       const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const transition = document.querySelector('[data-page-transition]');
-
-      toggle?.addEventListener('click', () => {
-        const open = toggle.getAttribute('aria-expanded') === 'true';
-        toggle.setAttribute('aria-expanded', String(!open));
-        toggle.setAttribute('aria-label', open ? 'メニューを開く' : 'メニューを閉じる');
-        nav?.classList.toggle('open', !open);
-      });
+      if (header && toggle instanceof HTMLButtonElement && nav) {
+        const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+        const setOpen = (open: boolean) => {
+          toggle.setAttribute('aria-expanded', String(open));
+          toggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+          nav.classList.toggle('open', open);
+        };
+        toggle.addEventListener('click', () => setOpen(!isOpen()));
+        header.addEventListener('keydown', (event) => {
+          if (!(event instanceof KeyboardEvent) || event.key !== 'Escape' || !isOpen()) return;
+          setOpen(false);
+          toggle.focus();
+        });
+        header.addEventListener('focusout', (event) => {
+          if (event instanceof FocusEvent && event.relatedTarget instanceof Node && !header.contains(event.relatedTarget)) setOpen(false);
+        });
+        document.addEventListener('click', (event) => {
+          if (isOpen() && event.target instanceof Node && !header.contains(event.target)) setOpen(false);
+        });
+        window.addEventListener('pageshow', (event) => {
+          if (event.persisted && isOpen()) {
+            if (nav.contains(document.activeElement)) toggle.focus();
+            setOpen(false);
+          }
+        });
+      }
 
       let scrollFrame = 0;
       const updateScroll = () => {
