@@ -13,7 +13,10 @@ const journalEntries = getJournalEntries();
       <div class="ed-cover-meta" data-reveal>
         <span>Taisei Kikkawa</span>
         <span>Life Notes / Issue 001</span>
-        <time datetime="2026-08">August 2026, Tokyo</time>
+        <div class="ed-cover-dates">
+          <span>創刊 <time datetime="2026-08">2026.08</time></span>
+          <span>最終更新 <time datetime="2026-12">2026.12</time></span>
+        </div>
       </div>
 
       <div class="ed-cover-layout">
@@ -40,7 +43,13 @@ const journalEntries = getJournalEntries();
     <section class="ed-section ed-now" id="now">
       <div class="ed-section-label" data-reveal><span>01</span><p>Current edition</p></div>
       <div class="ed-now-main" data-reveal>
-        <p class="ed-overline"><i class="live-dot"></i>Now — December 2026</p>
+        <div class="ed-now-meta">
+          <p class="ed-overline">Now</p>
+          <div class="ed-clock" data-tokyo-clock hidden>
+            <span>東京 / JST</span>
+            <time data-clock-time></time>
+          </div>
+        </div>
         <h2>学生でいられる最後の時間と、<br />社会人になる準備のあいだにいる。</h2>
         <p class="ed-body-copy">今いちばん時間を使っているのは研究です。修士論文に向けて、研究に使うアプリを作っています。</p>
       </div>
@@ -124,3 +133,46 @@ const journalEntries = getJournalEntries();
     </section>
   </article>
 </SiteLayout>
+
+<script>
+  const clock = document.querySelector<HTMLElement>('[data-tokyo-clock]');
+  const display = clock?.querySelector<HTMLTimeElement>('[data-clock-time]');
+
+  if (clock && display) {
+    const formatter = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Tokyo',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hourCycle: 'h23',
+    });
+    let timer: number | undefined;
+
+    function update() {
+      window.clearTimeout(timer);
+      if (document.hidden || !display) return;
+      const now = new Date();
+      display.textContent = formatter.format(now);
+      display.dateTime = now.toISOString();
+      timer = window.setTimeout(update, 1000 - (Date.now() % 1000));
+    }
+
+    update();
+    clock.hidden = false;
+    document.addEventListener('visibilitychange', update);
+    window.addEventListener('pagehide', () => window.clearTimeout(timer));
+    window.addEventListener('pageshow', update);
+  }
+</script>
+
+<style>
+  .ed-cover-dates { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .35rem .9rem; }
+  .ed-now-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
+  .ed-clock { display: inline-flex; align-items: baseline; gap: .6rem; padding: .25rem 0 .25rem .65rem; border-left: 1px solid var(--amber); }
+  .ed-clock[hidden] { display: none; }
+  .ed-clock span { color: var(--ink-soft); font-size: .62rem; }
+  .ed-clock time { font-family: ui-monospace, monospace; font-size: .9rem; font-variant-numeric: tabular-nums; }
+  @media (max-width: 760px) {
+    .ed-cover-dates { grid-column: 1 / -1; justify-content: flex-start; }
+  }
+</style>
