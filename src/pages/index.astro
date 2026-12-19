@@ -1,6 +1,9 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+import { Image } from 'astro:assets';
+import coverArt from '../assets/life-os-cover.png';
 import { sitePath } from '../utils/sitePath';
+import { journalEntries } from '../utils/journalEntries';
 ---
 
 <SiteLayout title="吉川泰生 Life OS | 現在を、未来の記憶にする。" description="吉川泰生の現在地、仕事、暮らし、考えていることを編み続ける人生誌。" page="home">
@@ -22,12 +25,9 @@ import { sitePath } from '../utils/sitePath';
           </div>
         </div>
 
-        <div class="ed-cover-visual" aria-label="Taisei Kikkawa monogram" data-reveal>
+        <div class="ed-cover-visual">
           <div class="ed-portrait-frame">
-            <span class="ed-monogram">TK</span>
-            <span class="ed-portrait-caption">Portrait of a life<br />still in progress.</span>
-            <i class="ed-orbit ed-orbit-a"></i>
-            <i class="ed-orbit ed-orbit-b"></i>
+            <Image src={coverArt} width={960} format="webp" loading="eager" fetchpriority="high" alt="太陽、将棋盤、道、回路、植物を組み合わせたコラージュ" />
           </div>
           <p class="ed-vertical">EDITORIAL DOCUMENTARY · VOLUME ONE</p>
         </div>
@@ -90,9 +90,13 @@ import { sitePath } from '../utils/sitePath';
         <a href={sitePath('journal/')}>View all notes ↗</a>
       </div>
       <div class="ed-notes">
-        <a class="ed-note" href={sitePath('journal/moneyplan/')} data-reveal><span>Life Notes</span><h3>社会人になる前に、MoneyPlanを作った理由</h3><i>01</i></a>
-        <a class="ed-note" href={sitePath('journal/#research')} data-reveal><time>2026.07.18</time><span>Career Notes</span><h3>将棋AIの研究から学んだ、問いを立てる力</h3><i>02</i></a>
-        <a class="ed-note" href={sitePath('journal/#ordinary-day')} data-reveal><time>2026.07.03</time><span>Life Notes</span><h3>何でもない一日を、大切にできる人でいたい</h3><i>03</i></a>
+        {[...journalEntries].sort((a, b) => b.date.localeCompare(a.date)).map((entry) => (
+          <a class="ed-note" href={sitePath(`journal/${entry.slug}/`)} data-reveal>
+            <time datetime={entry.date}>{entry.date}</time>
+            <span>{entry.tags.join(' / ')}</span>
+            <h3>{entry.title}</h3>
+          </a>
+        ))}
       </div>
     </section>
 

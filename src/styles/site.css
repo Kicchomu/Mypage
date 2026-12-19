@@ -312,13 +312,8 @@ body[data-page='home'] .life-header.scrolled { border-radius: 18px; border-color
 .ed-rule-no { padding-top: .55rem; color: var(--amber); border-top: 1px solid var(--amber); font-family: var(--serif); font-size: 1.25rem; }
 .ed-cover-lead p { margin: 0; color: var(--ink-soft); font-family: var(--serif); font-size: clamp(1rem, 1.5vw, 1.25rem); line-height: 2; }
 .ed-cover-visual { min-height: 500px; display: grid; grid-template-columns: 1fr 28px; gap: .8rem; }
-.ed-portrait-frame { position: relative; min-height: 100%; overflow: hidden; color: var(--paper); background: var(--forest); }
-.ed-portrait-frame::before { content: ''; position: absolute; inset: 1.25rem; border: 1px solid rgba(255,255,255,.16); }
-.ed-monogram { position: absolute; left: 50%; top: 48%; font-family: var(--serif); font-size: clamp(8rem, 16vw, 14rem); font-weight: 600; line-height: 1; letter-spacing: -.14em; transform: translate(-53%, -50%) rotate(-8deg); }
-.ed-portrait-caption { position: absolute; left: 2.2rem; bottom: 2rem; color: rgba(255,255,255,.62); font-size: .62rem; letter-spacing: .11em; line-height: 1.7; text-transform: uppercase; }
-.ed-orbit { position: absolute; border: 1px solid rgba(255,255,255,.15); border-radius: 50%; }
-.ed-orbit-a { right: -85px; top: -80px; width: 250px; height: 250px; box-shadow: 0 0 0 38px rgba(255,255,255,.025), 0 0 0 76px rgba(255,255,255,.018); }
-.ed-orbit-b { left: -45px; bottom: -55px; width: 120px; height: 120px; background: var(--amber); border: 0; }
+.ed-portrait-frame { display: grid; place-items: center; background: var(--paper); }
+.ed-portrait-frame img { display: block; width: 100%; height: auto; }
 .ed-vertical { margin: 0; align-self: stretch; display: flex; align-items: center; justify-content: center; color: var(--ink-soft); font-size: .55rem; letter-spacing: .16em; text-transform: uppercase; writing-mode: vertical-rl; }
 .ed-scroll-cue { width: max-content; display: inline-flex; align-items: center; gap: 1.4rem; color: var(--ink-soft); font-size: .64rem; font-weight: 700; letter-spacing: .12em; text-decoration: none; text-transform: uppercase; }
 .ed-scroll-cue i { display: grid; place-items: center; width: 36px; height: 36px; color: var(--paper); background: var(--ink); border-radius: 50%; font-style: normal; transition: transform .25s ease; }
@@ -370,7 +365,8 @@ body[data-page='home'] .life-header.scrolled { border-radius: 18px; border-color
 .ed-journal-section { display: grid; grid-template-columns: 180px 1fr; column-gap: clamp(2rem, 6vw, 6rem); }
 .ed-journal-head { grid-column: 2; margin-bottom: 4rem; display: flex; justify-content: space-between; gap: 2rem; align-items: end; }
 .ed-journal-head a { padding-bottom: .35rem; border-bottom: 1px solid currentColor; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-decoration: none; text-transform: uppercase; }
-.ed-notes { grid-column: 2; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.ed-notes { grid-column: 2; display: grid; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.ed-note:only-child { min-height: 180px; }
 .ed-note { position: relative; min-height: 340px; padding: 1.5rem; display: flex; flex-direction: column; overflow: hidden; border-right: 1px solid var(--line); text-decoration: none; transition: color .35s, background .35s; }
 .ed-note:last-child { border-right: 0; }
 .ed-note:hover { color: var(--paper); background: var(--forest); }
@@ -443,6 +439,9 @@ body[data-page='life'] .life-card { border-radius: 44px 18px 44px 18px; }
 .journal-list { display: grid; gap: 14px; }
 .journal-list-card { display: grid; grid-template-columns: 140px 1fr auto; gap: 1.5rem; align-items: center; padding: 1.5rem; border: 1px solid var(--line); border-radius: var(--radius-md); background: color-mix(in srgb, var(--white) 58%, transparent); }
 .journal-list-card[hidden] { display: none; }
+[data-journal-controls][hidden] { display: none; }
+[data-journal-controls] label { display: flex; align-items: center; gap: .6rem; }
+[data-journal-controls] select { font: inherit; color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: .5rem; padding: .5rem .7rem; }
 .journal-list-card time { color: var(--ink-soft); font-size: .78rem; }
 .journal-list-card h2 { margin: 0 0 .35rem; font-family: var(--serif); font-size: 1.5rem; }
 .journal-list-card p { margin: 0; color: var(--ink-soft); font-size: .86rem; }
@@ -592,7 +591,6 @@ body[data-page='life'] .life-card { border-radius: 44px 18px 44px 18px; }
   .ed-cover h1 { font-size: clamp(3.6rem, 18vw, 5.6rem); }
   .ed-cover-lead { grid-template-columns: 52px 1fr; gap: 1rem; }
   .ed-cover-visual { min-height: 390px; }
-  .ed-monogram { font-size: 9rem; }
   .ed-feature { min-height: 650px; padding: 1.5rem; }
   .ed-feature-head { flex-direction: column; gap: .35rem; }
   .ed-feature h2 { font-size: clamp(2.7rem, 13vw, 4.1rem); }

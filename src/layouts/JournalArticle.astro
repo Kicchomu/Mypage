@@ -1,0 +1,15 @@
+---
+import SiteLayout from './SiteLayout.astro';
+import { sitePath } from '../utils/sitePath';
+const { frontmatter } = Astro.props;
+---
+
+<SiteLayout title={frontmatter.title + ' | 吉川泰生 Life OS'} description={frontmatter.description} page="journal">
+  <article class="story-page">
+    <header class="story-hero">
+      <div class="story-breadcrumb"><a href={sitePath('journal/')}>Journal</a></div>
+      <h1>{frontmatter.title}</h1>
+    </header>
+    <div class="story-body"><div class="story-section"><slot /></div></div>
+  </article>
+</SiteLayout>
